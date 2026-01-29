@@ -9,7 +9,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\TagController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('posts/index');
 });
 
 

@@ -8,4 +8,7 @@
 </p>
 
 le lundi je l'ai consacré pour la documentation en laravel (les routes ,migration,les bases)
+
 le mardi je documentai sur les relation en laravel et comment utiliser eloquent et ses differences avec php OOP ,et j'ai installer laravel ,creer les tables en database ,et commenceait sur les models.
+
+le mercredi je documentait en laravel, cree les models ,routes et commencait ler controllers.

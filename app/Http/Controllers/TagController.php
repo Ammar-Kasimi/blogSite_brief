@@ -19,7 +19,10 @@ class TagController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create($id) {}
+    public function create()
+    {
+        return redirect()->route('Tags.create');
+    }
 
     /**
      * Store a newly created resource in storage.
@@ -27,8 +30,7 @@ class TagController extends Controller
     public function store(Request $request)
     {
         Tag::create($request->validate(['name=>required|string|max:15']));
-        return redirect()->route('posts.index')
-            ->with('success', 'Post created successfully.');
+        return redirect()->route('tags.index');
     }
 
     /**
@@ -43,25 +45,30 @@ class TagController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit($id)
+    public function edit(Tag $tag)
     {
-        $post = Tag::find($id);
-        return view('posts.edit', compact('tag'));
+
+        return view('tags.edit', compact('tag'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request,  $id)
+    public function update(Request $request,  Tag $tag)
     {
-        
+        $validated = $request->validate(['name=>required|string|max:15']);
+        $validated['completed'] = $request->has('completed');
+
+        $tag->update($validated);
+        return redirect()->route('tags.index');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy($id)
+    public function destroy(Tag $tag)
     {
-        //
+        $tag->delete();
+        return redirect()->route('tags.index');
     }
 }
