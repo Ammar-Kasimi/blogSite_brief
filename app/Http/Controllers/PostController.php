@@ -13,7 +13,7 @@ class PostController extends Controller
     public function index()
     {
         $posts = Post::All();
-        return view('admin.php', compact('posts'));
+        return view('posts.index', compact('posts'));
     }
 
     /**

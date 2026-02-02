@@ -25,6 +25,7 @@
                     <div class="card-header">New Tag</div>
                     <div class="card-body">
                         <form action="{{ route('tags.store') }}" method="POST">
+                            @csrf
                             <div class="mb-3">
                                 <input type="text" name="name" class="form-control" placeholder="Tag Name" required>
                             </div>
@@ -41,7 +42,9 @@
                         <li class="list-group-item d-flex justify-content-between align-items-center">
                             #{{ $tag->name }}
                             
+                           @csrf 
                             <form action="{{ route('tags.destroy', $tag->id) }}" method="POST">
+
                                 <button class="btn btn-sm btn-danger" onclick="return confirm('Confirm delete?')">X</button>
                             </form>
                         </li>

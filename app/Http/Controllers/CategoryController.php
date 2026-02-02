@@ -12,8 +12,8 @@ class categoryController extends Controller
      */
     public function index()
     {
-        $categories = Category::All();
-        return view('admin.php', compact('categories'));
+        $categories = Category::all();
+        return view('categories.index', compact('categories'));
     }
 
     /**
@@ -28,8 +28,9 @@ class categoryController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
-    {
-        Category::create($request->validate(['name=>required|string|max:20']));
+    {   
+
+        Category::create($request->validate(['name'=>'required|string|max:20']));
         return redirect()->route('categories.index');
     }
 
@@ -69,6 +70,7 @@ class categoryController extends Controller
     public function destroy(Category $category)
     {
         $category->delete();
+        die("blablabala");
         return redirect()->route('categories.index');
     }
 }

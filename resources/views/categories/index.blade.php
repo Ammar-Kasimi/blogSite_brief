@@ -25,7 +25,8 @@
                     <div class="card-header">New Category</div>
                     <div class="card-body">
                         <form action="{{ route('categories.store') }}" method="POST">
-                            <div class="mb-3">
+                        @csrf    
+                        <div class="mb-3">
                                 <input type="text" name="name" class="form-control" placeholder="Category Name" required>
                             </div>
                             <button type="submit" class="btn btn-primary w-100">Add</button>
@@ -38,13 +39,24 @@
                 <div class="card shadow-sm">
                     <div class="card-header">All Categories</div>
                     <ul class="list-group list-group-flush">
+                    @isset($categories)
+                    
+                    @foreach($categories as $cat)
+                    
                         <li class="list-group-item d-flex justify-content-between align-items-center">
-                            {{ $category->name }}
+                            {{ $cat->name }}
                             
-                            <form action="{{ route('categories.destroy', $category->id) }}" method="POST">
-                                <button class="btn btn-sm btn-danger" onclick="return confirm('Confirm delete?')">X</button>
+                            <form action="{{ route('categories.destroy',$cat) }}" method="POST">
+                                @csrf
+                                @method("delete")
+                            <button class="btn btn-sm btn-danger" onclick="return confirm('Confirm delete?')">X</button>
                             </form>
                         </li>
+                        @endforeach
+                        @else
+                        
+                        <li>empty list</li>
+                        @endif
                         </ul>
                 </div>
             </div>
